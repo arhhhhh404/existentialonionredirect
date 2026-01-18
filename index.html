@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ẽ̴̤̯̞̝̯̫̹͔̦̄̓̋x̶̧̤̞̳͈̻̜͓͚̪͔̠̎̔̆̔́̓͆̈́̆̚͘͜͝͝ī̶̢̢̢̫̳̱̪͇̜̖̻̈́̈́̇̃̈́͌̈́̚s̷̡̧̨͍̹͈̩͈̯̝̲̰̹̫̽͆̄̋̎̓̂̚ṭ̷͍̜͕̼̦̩͙̰̅̀̅̎̓͌̊̚͠é̷͈̹͙̯̥̾̍́̽̈́͛͐̾ͅn̵̨̧͍̣̳̳͕͉͈̰̗͔̠̋͋̽͋̀̀͝ẗ̵͍̳͚̦̲̪̺̳͎̙́̽͊̂̓̋̀̍̋̒̽̊͘͜͝ị̷̧̡̢̥̥̱̝̅̉͗̐a̵͎̋̀͐̏͋̅̏̀͘̚͠l̴̰̖̣̰͗̿̑̐̄͐̽̓̿̈́̏l̴̛̤͚̖͈̹̤͉̞͚̯̃̀̊̐̑̃̂͑̽͝ǫ̵͎̞̩̜̰̃̈́̃̈́͒̈́̔̅̕͘͜s̸̡̘͔̹̘̯͕͍͙̜̪̳̀̄̈́̈̂̀̒͠</title>
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <style>
+        body {background-color: black;color: white;cursor:crosshair;overflow:auto;font-family: monospace;letter-spacing: 0.03em;}
+        body a:hover {cursor:cell;}
+
+        .container {display: flex;align-items: center;align-content: center;flex-direction: column;margin-top: 100px;position: relative;z-index: 1;}
+        
+        .image {width: 250px;height: 250px;margin-bottom: 50px;}
+        .image img {width: 100%;height: 100%;object-fit: contain;transition: transform 0.3s ease;}
+        .image img:hover {transform: scale(1.5);}
+
+        .links {background-color: rgba(0, 0, 0, 0.75);margin-top: 20px;padding: 15px;border: 1px solid white;border-radius: 25px;width: 80%;max-width: 500px;display: none;text-align: center;transition: transform 0.3s ease;}
+        .links:hover {box-shadow: 0 0 25px white;transform: scale(1.2);}
+        .links a {color: white;text-decoration: none; font-size:20px;text-shadow: 0 0 5px white;}
+        .links a:hover {text-decoration: underline;}
+        .links p {font-size: 10px;}
+
+        #matrix {position: fixed;top: 0;left: 0;width: 100%;height: 100%;z-index: 0;pointer-events: none;}
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <div class="container">
+        <div class="image">
+            <img src="images/icon.png" alt="img" id="toggleImage">
+        </div>
+        <div class="links" id="linksBox">
+            <a href="http://jiacfnc4k4gw75zjqth5cgghzgvfv3lxbesilznkfie64lfg4x2elvyd.onion/">My darkweb site</a>
+            <p>http://jiacfnc4k4gw75zjqth5cgghzgvfv3lxbesilznkfie64lfg4x2elvyd.onion/</p>
+        </div>
+    </div>
+    <script>
+        const img = document.getElementById("toggleImage");
+        const links = document.getElementById("linksBox");
+
+        img.addEventListener("click", () => {
+            links.style.display = 
+                links.style.display === "none" || links.style.display === ""
+                ? "block"
+                : "none";
+        });
+        
+        const canvas = document.getElementById("matrix");
+        const ctx = canvas.getContext("2d");
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const chars = "01 SYSTEM ROOT ACCESS GRANTED ERROR INIT LOAD EXEC";
+        const fontSize = 12;
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = Array(columns).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 33);
+    </script>
+</body>
+</html>
